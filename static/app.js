@@ -301,6 +301,9 @@ function closeSettings() { saveSettings(); $("#settings").hidden = true; $("#ove
 $("#settingsBtn").addEventListener("click", openSettings);
 $("#closeSettings").addEventListener("click", closeSettings);
 $("#overlay").addEventListener("click", closeSettings);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !$("#settings").hidden) closeSettings();
+});
 ["describeImages", "apiKey", "model", "prompt"].forEach((id) =>
   $("#" + id).addEventListener("change", saveSettings)
 );
