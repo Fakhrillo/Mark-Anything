@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MarkAynthing — anything to Markdown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">M<span>↓</span></div>
+      <div class="brand-text">
+        <h1>MarkAynthing</h1>
+        <p>convert <em>anything</em> to Markdown</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="settingsBtn" class="icon-btn" title="Settings" aria-label="Settings">⚙</button>
+      <button id="themeBtn" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">◐</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT: input + queue -->
+    <section class="panel sidebar">
+      <div id="dropzone" class="dropzone" tabindex="0">
+        <div class="dz-inner">
+          <div class="dz-icon">⬆</div>
+          <p class="dz-title">Drop files here</p>
+          <p class="dz-sub">or <button id="browseBtn" class="link-btn" type="button">browse</button></p>
+          <input id="fileInput" type="file" multiple hidden />
+        </div>
+      </div>
+
+      <div class="url-row">
+        <input id="urlInput" type="url" placeholder="…or paste a URL / YouTube link" />
+        <button id="urlBtn" class="primary-btn" type="button">Add</button>
+      </div>
+
+      <div class="formats">
+        <span>PDF</span><span>DOCX</span><span>PPTX</span><span>XLSX</span><span>Images</span>
+        <span>Audio</span><span>HTML</span><span>CSV</span><span>JSON</span><span>XML</span>
+        <span>ZIP</span><span>EPUB</span><span>MSG</span><span>YouTube</span>
+      </div>
+
+      <div class="queue-head">
+        <h2>Queue</h2>
+        <div class="queue-actions">
+          <button id="downloadAllBtn" class="ghost-btn" type="button" disabled>⤓ ZIP all</button>
+          <button id="clearBtn" class="ghost-btn" type="button" disabled>Clear</button>
+        </div>
+      </div>
+      <ul id="queue" class="queue"></ul>
+    </section>
+
+    <!-- RIGHT: viewer -->
+    <section class="panel viewer">
+      <div class="viewer-toolbar">
+        <div class="vt-left">
+          <span id="vTitle" class="v-title">No file selected</span>
+          <span id="vMeta" class="v-meta"></span>
+        </div>
+        <div class="vt-right">
+          <div class="segmented" id="viewMode">
+            <button data-mode="split" class="active">Split</button>
+            <button data-mode="preview">Preview</button>
+            <button data-mode="raw">Raw</button>
+          </div>
+          <button id="copyBtn" class="ghost-btn" type="button" disabled>⧉ Copy</button>
+          <button id="downloadBtn" class="ghost-btn" type="button" disabled>⤓ .md</button>
+        </div>
+      </div>
+      <div id="viewerBody" class="viewer-body mode-split">
+        <pre id="rawPane" class="raw-pane"><code></code></pre>
+        <div id="previewPane" class="preview-pane markdown-body"></div>
+      </div>
+      <div id="emptyState" class="empty-state">
+        <div class="es-glyph">↳</div>
+        <p>Drop a file or add a URL to begin.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Settings drawer -->
+  <div id="overlay" class="overlay" hidden></div>
+  <aside id="settings" class="drawer" hidden aria-label="Settings">
+    <div class="drawer-head">
+      <h2>Settings</h2>
+      <button id="closeSettings" class="icon-btn" aria-label="Close">✕</button>
+    </div>
+    <div class="drawer-body">
+      <label class="field">
+        <span class="field-label">Image descriptions</span>
+        <span class="switch">
+          <input type="checkbox" id="describeImages" />
+          <span class="slider"></span>
+        </span>
+        <small>Use OpenAI to describe images inside documents. Needs your API key.</small>
+      </label>
+      <label class="field">
+        <span class="field-label">OpenAI API key</span>
+        <input type="password" id="apiKey" placeholder="sk-…" autocomplete="off" />
+        <small>Stored only in this browser (localStorage). Sent per request, never saved on the server.</small>
+      </label>
+      <label class="field">
+        <span class="field-label">Model</span>
+        <input type="text" id="model" placeholder="gpt-4o" />
+      </label>
+      <label class="field">
+        <span class="field-label">Custom prompt (optional)</span>
+        <textarea id="prompt" rows="3" placeholder="Describe this image for a Markdown document…"></textarea>
+      </label>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="/static/vendor/marked.min.js"></script>
+  <script src="/static/vendor/purify.min.js"></script>
+  <script src="/static/vendor/jszip.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
