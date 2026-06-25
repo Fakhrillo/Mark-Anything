@@ -28,6 +28,16 @@ uv run main.py
 
 Then open <http://127.0.0.1:8000>.
 
+### Docker
+
+```bash
+docker compose up --build      # or: docker build -t markaynthing . && docker run -p 8000:8000 markaynthing
+```
+
+Open <http://127.0.0.1:8000>. The image is a multi-stage uv build (~360 MB):
+deps and source are separate layers, so code edits rebuild in seconds; runs as
+a non-root user with `ffmpeg` for audio transcription.
+
 ## Develop
 
 ```bash

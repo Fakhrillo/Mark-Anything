@@ -1,0 +1,22 @@
+# VCS / project meta
+.git
+.gitignore
+.python-version
+
+# Python caches / local venv
+.venv
+__pycache__
+*.py[cod]
+.pytest_cache
+.ruff_cache
+*.egg-info
+build
+dist
+wheels
+
+# Not needed in the image
+tests
+docs
+Dockerfile
+.dockerignore
+docker-compose.yml
