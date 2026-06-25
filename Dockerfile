@@ -1,8 +1,3 @@
-# syntax=docker/dockerfile:1.7
-# ---------------------------------------------------------------------------
-# Builder: resolve + install dependencies with uv into a self-contained .venv.
-# Same base image as runtime so the venv's interpreter path stays valid.
-# ---------------------------------------------------------------------------
 FROM python:3.12-slim-bookworm AS builder
 
 # uv binary (pinned) — fast, reproducible installs.
