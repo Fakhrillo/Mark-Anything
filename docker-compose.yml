@@ -3,5 +3,5 @@ services:
     build: .
     image: markaynthing:latest
     ports:
-      - "8000:8000"
+      - "8008:8008"
     restart: unless-stopped

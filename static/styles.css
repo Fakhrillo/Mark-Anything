@@ -230,6 +230,7 @@ input:focus, textarea:focus { border-color: var(--accent); }
   align-items: center; justify-content: center; gap: 10px; color: var(--faint);
   background: var(--panel); pointer-events: none;
 }
+.empty-state[hidden] { display: none; }
 .es-glyph { font-size: 44px; opacity: 0.5; }
 
 /* ---------- Markdown preview ---------- */
@@ -255,6 +256,7 @@ input:focus, textarea:focus { border-color: var(--accent); }
   box-shadow: var(--shadow); display: flex; flex-direction: column;
   animation: slideIn 0.2s ease;
 }
+.drawer[hidden], .overlay[hidden] { display: none; }
 @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
 .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; border-bottom: 1px solid var(--border); }
 .drawer-head h2 { margin: 0; font-size: 16px; }
